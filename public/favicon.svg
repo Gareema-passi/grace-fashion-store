@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
+  <!-- Center petal -->
+  <path d="M50 78 C50 78 38 62 38 46 C38 36 43 28 50 24 C57 28 62 36 62 46 C62 62 50 78 50 78Z" fill="#C97A8A" opacity="0.92"/>
+  <!-- Left petal -->
+  <path d="M50 78 C50 78 29 67 24 53 C21 44 24 35 31 31 C38 31 45 37 47 47 C49 59 50 78 50 78Z" fill="#C97A8A" opacity="0.72"/>
+  <!-- Right petal -->
+  <path d="M50 78 C50 78 71 67 76 53 C79 44 76 35 69 31 C62 31 55 37 53 47 C51 59 50 78 50 78Z" fill="#C97A8A" opacity="0.72"/>
+  <!-- Far left petal -->
+  <path d="M50 78 C50 78 20 70 14 56 C10 47 13 38 20 34 C28 32 36 38 39 48 C43 60 50 78 50 78Z" fill="#F6C1CC" opacity="0.85"/>
+  <!-- Far right petal -->
+  <path d="M50 78 C50 78 80 70 86 56 C90 47 87 38 80 34 C72 32 64 38 61 48 C57 60 50 78 50 78Z" fill="#F6C1CC" opacity="0.85"/>
+  <!-- Stem -->
+  <line x1="50" y1="78" x2="50" y2="92" stroke="#C97A8A" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+  <!-- Leaves -->
+  <path d="M50 88 C50 88 40 82 36 87 C38 92 46 91 50 88Z" fill="#C97A8A" opacity="0.5"/>
+  <path d="M50 88 C50 88 60 82 64 87 C62 92 54 91 50 88Z" fill="#C97A8A" opacity="0.5"/>
+</svg>

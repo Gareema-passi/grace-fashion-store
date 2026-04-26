@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= BASE ================= */
+@layer base {
+  :root {
+    --lotus-pink: #F6C1CC;
+    --lotus-rose: #C97A8A;
+    --lotus-blush: #F0A8B8;
+    --lotus-deep: #A85C6E;
+    --lotus-light: #FDE8ED;
+    --lotus-mist: #FBF0F2;
+
+    --rani-pink: #A10F3D;
+
+    --ivory: #FAF7F4;
+    --ivory-warm: #F5EDE8;
+    --ivory-pure: #FDFCFB;
+
+    --charcoal: #2E2E2E;
+    --charcoal-light: #555555;
+    --charcoal-muted: #888888;
+
+    --gold: #C9A96E;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ivory) !important;
+    color: var(--charcoal) !important;
+
+    /* 🖱️ FIXED CURSOR (SVG ALONE WAS FAILING IN MANY BROWSERS) */
+    cursor:
+      url('/favicon.svg') 12 12,
+      url('/cursor-lotus.png') 8 8,
+      auto !important;
+
+    font-family: 'Cinzel', serif;
+  }
+
+  a,
+  button {
+    cursor:
+      url('/favicon.svg') 10 10,
+      url('/cursor-lotus.png') 8 8,
+      pointer !important;
+  }
+
+  ::selection {
+    background-color: var(--lotus-pink);
+    color: var(--charcoal);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ivory);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--lotus-pink);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--lotus-rose);
+  }
+
+  /* 🌸 GRACE TITLE (FORCED VISIBILITY + OVERRIDE PROOF) */
+   .title-grace {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 4.5rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    font-style: normal;
+    color: var(--rani-pink);
+    line-height: 1;
+    text-shadow: 0 6px 30px rgba(161, 15, 61, 0.25);
+  }
+}
+
+/* ================= COMPONENTS ================= */
+@layer components {
+  .font-display {
+    font-family: serif;
+  }
+
+  .font-body {
+    font-family: sans-serif;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-pink-400 text-white font-medium text-sm tracking-widest uppercase transition-all duration-300 hover:bg-pink-500 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 border border-pink-400 text-pink-500 text-sm tracking-widest uppercase transition-all duration-300 hover:bg-pink-400 hover:text-white;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-gray-600 text-sm tracking-wider uppercase transition-all duration-200 hover:text-pink-500;
+  }
+
+  .section-heading {
+    @apply text-4xl md:text-5xl font-light italic text-gray-800 leading-tight;
+  }
+
+  .section-subheading {
+    @apply text-xs tracking-[0.3em] uppercase text-pink-400 font-medium;
+  }
+
+  .card-product {
+    @apply relative bg-white overflow-hidden transition-all duration-500 hover:shadow-lg rounded-xl;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-pink-200 text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:border-pink-400 transition-colors duration-200;
+  }
+
+  .divider-petal {
+    @apply flex items-center gap-4;
+  }
+
+  .divider-petal::before,
+  .divider-petal::after {
+    content: '';
+    @apply flex-1 h-px bg-pink-200;
+  }
+}
+
+/* ================= UTILITIES ================= */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-600 { animation-delay: 600ms; }
+
+  .opacity-0-init {
+    opacity: 0;
+  }
+}
+
+/* ================= EXTRA STYLES ================= */
+
+.lotus-watermark {
+  position: absolute;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(246,193,204,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(240,168,184,0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(201,122,138,0.2) 0%, transparent 50%),
+    linear-gradient(160deg, #FDE8ED 0%, #FAF7F4 50%, #FBF0F2 100%);
+}
+
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.7s ease;
+}
+
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* ================= MARQUEE ================= */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 20s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ================= PRICE ================= */
+.price-tag::before {
+  content: '₹';
+}
+
+/* ================= SCROLL ================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= CART ================= */
+.cart-drawer-overlay {
+  backdrop-filter: blur(4px);
+}
+
+/* ================= LOGO ANIMATIONS ================= */
+@keyframes logoEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    letter-spacing: 0.18em;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-logo-enter {
+  animation: logoEnter 1.2s ease-out forwards;
+}
+
+/* ================= LOTUS ANIMATION ================= */
+@keyframes lotusEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-lotus-enter {
+  animation: lotusEnter 0.6s ease-out;
+}
+
+@keyframes petalOpen {
+  0% {
+    transform: scale(0.7) translateY(10px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05) translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.petal-center { animation: petalOpen 1s ease-out forwards; }
+.petal-left { animation: petalOpen 1.2s ease-out forwards; }
+.petal-right { animation: petalOpen 1.2s ease-out forwards; }
+.petal-far-left { animation: petalOpen 1.4s ease-out forwards; }
+.petal-far-right { animation: petalOpen 1.4s ease-out forwards; }
